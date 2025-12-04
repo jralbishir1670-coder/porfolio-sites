@@ -1,0 +1,184 @@
+{% extends 'portfolio/admin_base.html' %} 
+{% block title %}Admin Dashboard -Usman Albishir{% endblock %}
+ {% block page_title %}Dashboard Overview{% endblock %}
+ {% block content %}
+<!-- Statistics Cards -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+  <!-- Total Projects -->
+  <div class="bg-white rounded-lg shadow-md p-6 border-l-4 border-primary">
+    <div class="flex items-center justify-between">
+      <div>
+        <p class="text-gray-500 text-sm font-medium">Total Projects</p>
+        <h3 class="text-3xl font-bold text-gray-800 mt-2">
+          {{ total_projects }}
+        </h3>
+      </div>
+      <div
+        class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center"
+      >
+        <i class="fas fa-folder text-2xl text-primary"></i>
+      </div>
+    </div>
+  </div>
+
+  <!-- Total Skills -->
+  <div class="bg-white rounded-lg shadow-md p-6 border-l-4 border-secondary">
+    <div class="flex items-center justify-between">
+      <div>
+        <p class="text-gray-500 text-sm font-medium">Total Skills</p>
+        <h3 class="text-3xl font-bold text-gray-800 mt-2">
+          {{ total_skills }}
+        </h3>
+      </div>
+      <div
+        class="w-12 h-12 bg-secondary/10 rounded-full flex items-center justify-center"
+      >
+        <i class="fas fa-code text-2xl text-secondary"></i>
+      </div>
+    </div>
+  </div>
+
+  <!-- Total Inquiries -->
+  <div class="bg-white rounded-lg shadow-md p-6 border-l-4 border-yellow-500">
+    <div class="flex items-center justify-between">
+      <div>
+        <p class="text-gray-500 text-sm font-medium">Total Inquiries</p>
+        <h3 class="text-3xl font-bold text-gray-800 mt-2">
+          {{ total_inquiries }}
+        </h3>
+      </div>
+      <div
+        class="w-12 h-12 bg-yellow-500/10 rounded-full flex items-center justify-center"
+      >
+        <i class="fas fa-envelope text-2xl text-yellow-500"></i>
+      </div>
+    </div>
+  </div>
+
+  <!-- Average Rating -->
+  <div class="bg-white rounded-lg shadow-md p-6 border-l-4 border-purple-500">
+    <div class="flex items-center justify-between">
+      <div>
+        <p class="text-gray-500 text-sm font-medium">Average Rating</p>
+        <h3 class="text-3xl font-bold text-gray-800 mt-2">
+          {{ avg_rating|floatformat:1 }}
+        </h3>
+      </div>
+      <div
+        class="w-12 h-12 bg-purple-500/10 rounded-full flex items-center justify-center"
+      >
+        <i class="fas fa-star text-2xl text-purple-500"></i>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Recent Activity -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+  <!-- Recent Projects -->
+  <div class="bg-white rounded-lg shadow-md p-6">
+    <div class="flex items-center justify-between mb-4">
+      <h3 class="text-lg font-semibold text-gray-800">Recent Projects</h3>
+      <a
+        href="{% url 'admin_projects' %}"
+        class="text-primary hover:text-blue-600 text-sm font-medium"
+        >View All</a
+      >
+    </div>
+    <div class="space-y-3">
+      {% for project in recent_projects %}
+      <div
+        class="flex items-center justify-between p-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors"
+      >
+        <div class="flex items-center space-x-3">
+          <div
+            class="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center"
+          >
+            <i class="fas fa-folder text-primary"></i>
+          </div>
+          <div>
+            <p class="font-medium text-gray-800">{{ project.title }}</p>
+            <p class="text-xs text-gray-500">
+              {{ project.created_at|date:"M d, Y" }}
+            </p>
+          </div>
+        </div>
+        <span class="text-yellow-500">
+          <i class="fas fa-star"></i> {{ project.average_rating|floatformat:1 }}
+        </span>
+      </div>
+      {% empty %}
+      <p class="text-gray-500 text-center py-4">No projects yet</p>
+      {% endfor %}
+    </div>
+  </div>
+
+  <!-- Recent Inquiries -->
+  <div class="bg-white rounded-lg shadow-md p-6">
+    <div class="flex items-center justify-between mb-4">
+      <h3 class="text-lg font-semibold text-gray-800">Recent Inquiries</h3>
+      <a
+        href="{% url 'admin_inquiries' %}"
+        class="text-primary hover:text-blue-600 text-sm font-medium"
+        >View All</a
+      >
+    </div>
+    <div class="space-y-3">
+      {% for inquiry in recent_inquiries %}
+      <div
+        class="p-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors"
+      >
+        <div class="flex items-start justify-between">
+          <div class="flex-1">
+            <p class="font-medium text-gray-800">{{ inquiry.name }}</p>
+            <p class="text-sm text-gray-600 mt-1">{{ inquiry.subject }}</p>
+            <p class="text-xs text-gray-500 mt-1">
+              {{ inquiry.created_at|date:"M d, Y H:i" }}
+            </p>
+          </div>
+          <i class="fas fa-envelope text-gray-400"></i>
+        </div>
+      </div>
+      {% empty %}
+      <p class="text-gray-500 text-center py-4">No inquiries yet</p>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+<!-- Quick Actions -->
+<div class="mt-8 bg-white rounded-lg shadow-md p-6">
+  <h3 class="text-lg font-semibold text-gray-800 mb-4">Quick Actions</h3>
+  <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+    <a
+      href="/admin/portfolio/project/add/"
+      class="flex flex-col items-center justify-center p-4 bg-primary/10 rounded-lg hover:bg-primary/20 transition-colors"
+    >
+      <i class="fas fa-plus-circle text-3xl text-primary mb-2"></i>
+      <span class="text-sm font-medium text-gray-700">Add Project</span>
+    </a>
+    <a
+      href="/admin/portfolio/skill/add/"
+      class="flex flex-col items-center justify-center p-4 bg-secondary/10 rounded-lg hover:bg-secondary/20 transition-colors"
+    >
+      <i class="fas fa-code text-3xl text-secondary mb-2"></i>
+      <span class="text-sm font-medium text-gray-700">Add Skill</span>
+    </a>
+    <a
+      href="{% url 'admin_inquiries' %}"
+      class="flex flex-col items-center justify-center p-4 bg-yellow-500/10 rounded-lg hover:bg-yellow-500/20 transition-colors"
+    >
+      <i class="fas fa-envelope-open text-3xl text-yellow-500 mb-2"></i>
+      <span class="text-sm font-medium text-gray-700">View Messages</span>
+    </a>
+    <a
+      href="{% url 'home' %}"
+      target="_blank"
+      class="flex flex-col items-center justify-center p-4 bg-purple-500/10 rounded-lg hover:bg-purple-500/20 transition-colors"
+    >
+      <i class="fas fa-external-link-alt text-3xl text-purple-500 mb-2"></i>
+      <span class="text-sm font-medium text-gray-700">View Site</span>
+    </a>
+  </div>
+</div>
+{% endblock %}

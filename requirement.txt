@@ -1,0 +1,293 @@
+Here are your updated documents.
+
+---
+
+# **Software Requirements Specification (SRS)**
+
+## **Portfolio Website – Web Development Showcase**
+
+### **1. Introduction**
+
+#### 1.1 Purpose
+
+Define the requirements for a portfolio website showcasing web development work, skills, and providing visitor engagement features.
+
+#### 1.2 Scope
+
+The website will:
+
+* Display completed web projects with details and live previews
+* Present developer profile, technical skills, and services
+* Allow visitors to send inquiries stored in a database
+* Support project ratings from 1–5 stars
+* Work seamlessly across devices and modern browsers
+
+#### 1.3 Definitions
+
+| Term | Meaning                      |
+| ---- | ---------------------------- |
+| UI   | User Interface               |
+| UX   | User Experience              |
+| DB   | Database                     |
+| CTA  | Call to Action               |
+| CRUD | Create, Read, Update, Delete |
+
+---
+
+### **2. Overall Description**
+
+#### 2.1 Product Perspective
+
+A standalone responsive website built using:
+
+* UI styling via Tailwind CSS
+* Backend logic using Python powered by the Django framework
+* Database storage using the lightweight SQLite
+
+External/Dev dependencies:
+
+* Code editor: Visual Studio Code
+* Icons: Font Awesome
+* Version control: Git
+* Deployment (optional): Netlify or Render for Django hosting
+
+#### 2.2 Product Functions
+
+* Browse portfolio projects
+* View project details and open live previews
+* Rate projects using 1–5 stars
+* View skills and services
+* Send inquiry messages stored in DB
+* Responsive layout for desktop, tablet, and mobile
+* Secure and validated form submission
+
+#### 2.3 User Classes
+
+| User            | Characteristics                              |
+| --------------- | -------------------------------------------- |
+| Visitor         | Browse projects, rate work, send inquiries   |
+| Client/Employer | Review portfolio and make contact            |
+| Owner/Admin     | Update projects via code or future dashboard |
+
+---
+
+### **3. System Features & Functional Requirements**
+
+#### 3.1 Project Showcase
+
+The system shall display project cards with:
+
+* Project title
+* Concise description
+* Tech stack badge (HTML, CSS, Tailwind, JS / Django / SQLite)
+* Live preview link (opens on click)
+* Rating indicator (avg 1–5 stars)
+
+Layout shall be grid-based and clean.
+
+#### 3.2 Skills Display
+
+Display tech stack grouped as:
+
+* Frontend: HTML, CSS, Tailwind CSS, JavaScript
+* Backend: Python, Django
+* Database: SQLite
+* DevOps/Tools: Git, Deployment host
+* Optional skill highlights: APIs, responsive UI, UI effects
+
+Icons shall accompany each item using Font Awesome.
+
+#### 3.3 Contact System
+
+A form shall collect:
+
+* Name
+* Email
+* Subject
+* Message body
+
+Form must sanitize and validate input.
+Data shall be stored in SQLite via Django ORM.
+
+#### 3.4 Project Rating
+
+Visitors shall rate projects:
+
+* 1–5 stars (UI clickable or hover-select)
+* Shows average rating per project
+* Rating stored in DB tied to project ID
+* Prevent duplicate ratings via session/IP hash in future enhancement
+
+---
+
+### **4. Non-Functional Requirements**
+
+| Requirement     | Description                                                                         |
+| --------------- | ----------------------------------------------------------------------------------- |
+| Performance     | Home and assets must load ≤ 3 seconds on standard 4G/5G                             |
+| Security        | Form inputs validated, sanitized; no leakage of deployment secrets                  |
+| Usability       | Intuitive navigation, clear sections, readable typography                           |
+| Responsiveness  | Works across screens ≥320px (mobile), ≥768px (tablet), ≥1280px (desktop)            |
+| Compatibility   | Works on modern browsers including Google Chrome and Mozilla Firefox                |
+| Maintainability | Modular components/templates inside Django apps + reusable Tailwind utility classes |
+
+---
+
+### **5. System Constraints**
+
+* Stack must remain **HTML + CSS + Tailwind + JS + Python Django + SQLite**
+* Initial project content updated manually via code or SQLite admin view
+* Rating must remain within 1–5 star scale
+* Hosting secrets handled with environment variables (not committed)
+
+---
+
+### **6. Future Enhancements**
+
+* Admin dashboard with project CRUD
+* Project filter by technology
+* Portfolio analytics via Google Analytics
+* Visitor tracking, rating protection, and UI motion effects using animation libs (optional later)
+
+---
+
+---
+
+# **Product Requirements Document (PRD)**
+
+## **Portfolio Website – Web Development Work Showcase**
+
+---
+
+### **1. Product Overview**
+
+#### 1.1 Product Description
+
+A responsive portfolio platform for displaying personal web development work, highlighting the frontend stack (HTML, CSS, Tailwind, JS), backend (Python Django), and database (SQLite/SQLite3 via Django using SQLite engine).
+
+#### 1.2 Target Users
+
+* Web visitors exploring development projects
+* Potential employers/clients
+* Portfolio owner managing showcased content
+
+---
+
+### **2. Product Goals**
+
+| Goal              | Description                                             |
+| ----------------- | ------------------------------------------------------- |
+| Work Showcase     | Present projects visually with live links & tech badges |
+| Personal Branding | Highlight skills, services, and professional summary    |
+| Engagement        | Enable inquiry submission and project rating            |
+| Accessibility     | Deliver responsive UI and browser compatibility         |
+| Security          | Protect user input and deployment configs               |
+
+---
+
+### **3. Core Features & Requirements**
+
+#### **3.1 Projects Section**
+
+Each project must include:
+
+* Name/Title
+* Short description
+* Technologies used
+* Live preview link
+* Average rating display
+* 1–5 star rate input option
+
+#### **3.2 Skills Section**
+
+Grouped by:
+
+* Frontend: HTML, CSS, Tailwind CSS, JavaScript
+* Backend: Python, Django
+* DB: SQLite
+* Tools: Git, deployment platform
+
+Icons displayed using Font Awesome.
+
+#### **3.3 Contact & Inquiry**
+
+A CTA button opens contact form that collects:
+
+* Name
+* Email
+* Subject
+* Message
+
+Stored in DB via Django ORM (SQLite).
+
+Validation required.
+
+#### **3.4 Rating System**
+
+* Users rate 1 to 5 stars
+* System shows average rating per project
+* Stored in SQLite DB attached to project
+* Interactive star selection UI using JavaScript
+
+---
+
+### **4. Tech Stack**
+
+| Layer    | Technology                          |
+| -------- | ----------------------------------- |
+| Frontend | HTML, CSS, JavaScript, Tailwind CSS |
+| Backend  | Python (Django)                     |
+| Database | SQLite                              |
+
+---
+
+### **5. UI/UX Requirements**
+
+* Clean, modern, grid-based layout
+* Mobile-first responsiveness via Tailwind
+* Fast interaction and smooth feedback
+* Clear sections (Hero, About, Skills, Projects, Contact, Footer)
+* High readability and strong branding
+* Consistent spacing and component design
+
+---
+
+### **6. Success Metrics**
+
+| Metric            | Target                                 |
+| ----------------- | -------------------------------------- |
+| Page load time    | ≤ 3 seconds                            |
+| Responsive layout | 100% across devices                    |
+| Contact storage   | Reliable DB saves via Django ORM       |
+| Ratings           | Users can rate and avg displays update |
+
+---
+
+### **7. Constraints**
+
+* Backend must remain Django
+* Database must remain SQLite
+* Frontend must prioritize Tailwind + JS interactions
+* Content updated manually at first
+
+---
+
+### **8. Future Roadmap**
+
+* Project filtering
+* Admin dashboard for project CRUD
+* Visitor analytics via Google Analytics
+* Blog or testimonials (optional)
+
+---
+
+If you'd like, next I can generate:
+
+1. Folder structure (Django apps layout)
+2. Database schema & models.py for projects, ratings, inquiries
+3. Wireframe prompt or homepage UI code with Tailwind
+
+Just type **"Next 1"** to begin. 🚀
+
+
+

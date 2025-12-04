@@ -1,0 +1,135 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %}Admin Dashboard{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: "#3B82F6",
+              secondary: "#10B981",
+              dark: "#111827",
+              darker: "#0B0F19",
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+  <body class="bg-gray-100">
+    <div class="flex h-screen">
+      <!-- Sidebar -->
+      <aside class="w-64 bg-darker text-white flex-shrink-0">
+        <div class="p-6">
+          <h1
+            class="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary"
+          >
+            Usman Albishir
+          </h1>
+          <p class="text-gray-400 text-sm mt-1">Admin Panel</p>
+        </div>
+
+        <nav class="mt-6">
+          <a
+            href="{% url 'admin_dashboard' %}"
+            class="flex items-center px-6 py-3 text-gray-300 hover:bg-gray-800 hover:text-white transition-colors {% if request.resolver_match.url_name == 'admin_dashboard' %}bg-gray-800 text-white border-l-4 border-primary{% endif %}"
+          >
+            <i class="fas fa-chart-line mr-3"></i>
+            Dashboard
+          </a>
+          <a
+            href="{% url 'admin_projects' %}"
+            class="flex items-center px-6 py-3 text-gray-300 hover:bg-gray-800 hover:text-white transition-colors {% if request.resolver_match.url_name == 'admin_projects' %}bg-gray-800 text-white border-l-4 border-primary{% endif %}"
+          >
+            <i class="fas fa-folder mr-3"></i>
+            Projects
+          </a>
+          <a
+            href="{% url 'admin_skills' %}"
+            class="flex items-center px-6 py-3 text-gray-300 hover:bg-gray-800 hover:text-white transition-colors {% if request.resolver_match.url_name == 'admin_skills' %}bg-gray-800 text-white border-l-4 border-primary{% endif %}"
+          >
+            <i class="fas fa-code mr-3"></i>
+            Skills
+          </a>
+          <a
+            href="{% url 'admin_inquiries' %}"
+            class="flex items-center px-6 py-3 text-gray-300 hover:bg-gray-800 hover:text-white transition-colors {% if request.resolver_match.url_name == 'admin_inquiries' %}bg-gray-800 text-white border-l-4 border-primary{% endif %}"
+          >
+            <i class="fas fa-envelope mr-3"></i>
+            Inquiries
+          </a>
+          <a
+            href="/admin/"
+            class="flex items-center px-6 py-3 text-gray-300 hover:bg-gray-800 hover:text-white transition-colors"
+          >
+            <i class="fas fa-cog mr-3"></i>
+            Django Admin
+          </a>
+          <a
+            href="{% url 'home' %}"
+            class="flex items-center px-6 py-3 text-gray-300 hover:bg-gray-800 hover:text-white transition-colors"
+          >
+            <i class="fas fa-home mr-3"></i>
+            View Site
+          </a>
+        </nav>
+
+        <div class="absolute bottom-0 w-64 p-6 border-t border-gray-800">
+          <a
+            href="{% url 'logout' %}"
+            class="flex items-center text-gray-400 hover:text-white transition-colors"
+          >
+            <i class="fas fa-sign-out-alt mr-3"></i>
+            Logout
+          </a>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="flex-1 overflow-y-auto">
+        <!-- Top Bar -->
+        <header class="bg-white shadow-sm">
+          <div class="px-8 py-4 flex justify-between items-center">
+            <h2 class="text-2xl font-bold text-gray-800">
+              {% block page_title %}Dashboard{% endblock %}
+            </h2>
+            <div class="flex items-center space-x-4">
+              <span class="text-gray-600">Welcome, {{ user.username }}</span>
+              <div
+                class="w-10 h-10 bg-primary rounded-full flex items-center justify-center text-white font-bold"
+              >
+                {{ user.username.0|upper }}
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <!-- Messages -->
+        {% if messages %}
+        <div class="px-8 py-4">
+          {% for message in messages %}
+          <div
+            class="p-4 mb-4 text-sm {% if message.tags == 'success' %}text-green-700 bg-green-100{% elif message.tags == 'error' %}text-red-700 bg-red-100{% else %}text-blue-700 bg-blue-100{% endif %} rounded-lg"
+            role="alert"
+          >
+            {{ message }}
+          </div>
+          {% endfor %}
+        </div>
+        {% endif %}
+
+        <!-- Page Content -->
+        <div class="p-8">{% block content %} {% endblock %}</div>
+      </main>
+    </div>
+  </body>
+</html>

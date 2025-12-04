@@ -1,0 +1,130 @@
+{% extends 'portfolio/admin_base.html' %} {% block title %}{{ action }} Skill -
+Admin Dashboard{% endblock %} {% block page_title %}{{ action }} Skill{%
+endblock %} {% block content %}
+<div class="max-w-2xl mx-auto">
+  <div class="bg-white rounded-lg shadow-md p-8">
+    <!-- Header -->
+    <div class="mb-6">
+      <h3 class="text-2xl font-bold text-gray-800">{{ action }} Skill</h3>
+      <p class="text-gray-500 mt-1">
+        Add a new technical skill to your portfolio
+      </p>
+    </div>
+
+    <!-- Form -->
+    <form method="post" class="space-y-6">
+      {% csrf_token %}
+
+      <!-- Skill Name -->
+      <div>
+        <label
+          for="{{ form.name.id_for_label }}"
+          class="block text-sm font-medium text-gray-700 mb-2"
+        >
+          Skill Name <span class="text-red-500">*</span>
+        </label>
+        {{ form.name }} {% if form.name.errors %}
+        <p class="mt-1 text-sm text-red-600">{{ form.name.errors.0 }}</p>
+        {% endif %}
+        <p class="mt-1 text-xs text-gray-500">
+          e.g., Python, React, Django, PostgreSQL
+        </p>
+      </div>
+
+      <!-- Category -->
+      <div>
+        <label
+          for="{{ form.category.id_for_label }}"
+          class="block text-sm font-medium text-gray-700 mb-2"
+        >
+          Category <span class="text-red-500">*</span>
+        </label>
+        {{ form.category }} {% if form.category.errors %}
+        <p class="mt-1 text-sm text-red-600">{{ form.category.errors.0 }}</p>
+        {% endif %}
+      </div>
+
+      <!-- Icon Class -->
+      <div>
+        <label
+          for="{{ form.icon_class.id_for_label }}"
+          class="block text-sm font-medium text-gray-700 mb-2"
+        >
+          Icon Class <span class="text-red-500">*</span>
+        </label>
+        {{ form.icon_class }} {% if form.icon_class.errors %}
+        <p class="mt-1 text-sm text-red-600">{{ form.icon_class.errors.0 }}</p>
+        {% endif %}
+        <p class="mt-1 text-xs text-gray-500">
+          Font Awesome icon class. Examples:
+          <code class="bg-gray-100 px-1 py-0.5 rounded">fab fa-python</code>,
+          <code class="bg-gray-100 px-1 py-0.5 rounded">fab fa-react</code>,
+          <code class="bg-gray-100 px-1 py-0.5 rounded">fas fa-database</code>
+        </p>
+        <p class="mt-2 text-xs text-gray-500">
+          Find icons at:
+          <a
+            href="https://fontawesome.com/icons"
+            target="_blank"
+            class="text-primary hover:underline"
+            >fontawesome.com/icons</a
+          >
+        </p>
+      </div>
+
+      <!-- Icon Preview -->
+      <div class="p-4 bg-gray-50 rounded-lg border border-gray-200">
+        <p class="text-sm font-medium text-gray-700 mb-2">Icon Preview:</p>
+        <div class="flex items-center space-x-3">
+          <i id="icon-preview" class="text-3xl text-primary"></i>
+          <span class="text-gray-500 text-sm"
+            >Enter an icon class above to preview</span
+          >
+        </div>
+      </div>
+
+      <!-- Form Actions -->
+      <div
+        class="flex items-center justify-end space-x-4 pt-6 border-t border-gray-200"
+      >
+        <a
+          href="{% url 'admin_skills' %}"
+          class="px-6 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors"
+        >
+          Cancel
+        </a>
+        <button
+          type="submit"
+          class="px-6 py-2 bg-primary text-white rounded-lg hover:bg-blue-600 transition-colors flex items-center"
+        >
+          <i class="fas fa-save mr-2"></i>
+          {{ action }} Skill
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+  // Icon preview
+  const iconInput = document.getElementById(
+    "{{ form.icon_class.id_for_label }}"
+  );
+  const iconPreview = document.getElementById("icon-preview");
+
+  if (iconInput) {
+    // Set initial value if editing
+    if (iconInput.value) {
+      iconPreview.className = iconInput.value + " text-3xl text-primary";
+    }
+
+    iconInput.addEventListener("input", function () {
+      if (this.value) {
+        iconPreview.className = this.value + " text-3xl text-primary";
+      } else {
+        iconPreview.className = "text-3xl text-primary";
+      }
+    });
+  }
+</script>
+{% endblock %}

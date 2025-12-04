@@ -1,0 +1,136 @@
+{% extends 'portfolio/admin_base.html' %} {% block title %}{{ action }} Project
+- Admin Dashboard{% endblock %} {% block page_title %}{{ action }} Project{%
+endblock %} {% block content %}
+<div class="max-w-4xl mx-auto">
+  <div class="bg-white rounded-lg shadow-md p-8">
+    <!-- Header -->
+    <div class="mb-6">
+      <h3 class="text-2xl font-bold text-gray-800">{{ action }} Project</h3>
+      <p class="text-gray-500 mt-1">Fill in the details below</p>
+    </div>
+
+    <!-- Form -->
+    <form method="post" enctype="multipart/form-data" class="space-y-6">
+      {% csrf_token %}
+
+      <!-- Title -->
+      <div>
+        <label
+          for="{{ form.title.id_for_label }}"
+          class="block text-sm font-medium text-gray-700 mb-2"
+        >
+          Project Title <span class="text-red-500">*</span>
+        </label>
+        {{ form.title }} {% if form.title.errors %}
+        <p class="mt-1 text-sm text-red-600">{{ form.title.errors.0 }}</p>
+        {% endif %}
+      </div>
+
+      <!-- Description -->
+      <div>
+        <label
+          for="{{ form.description.id_for_label }}"
+          class="block text-sm font-medium text-gray-700 mb-2"
+        >
+          Description <span class="text-red-500">*</span>
+        </label>
+        {{ form.description }} {% if form.description.errors %}
+        <p class="mt-1 text-sm text-red-600">{{ form.description.errors.0 }}</p>
+        {% endif %}
+      </div>
+
+      <!-- Image -->
+      <div>
+        <label
+          for="{{ form.image.id_for_label }}"
+          class="block text-sm font-medium text-gray-700 mb-2"
+        >
+          Project Image
+        </label>
+        {% if project and project.image %}
+        <div class="mb-3">
+          <img
+            src="{{ project.image.url }}"
+            alt="{{ project.title }}"
+            class="w-32 h-32 object-cover rounded-lg border border-gray-300"
+          />
+          <p class="text-xs text-gray-500 mt-1">Current image</p>
+        </div>
+        {% endif %} {{ form.image }} {% if form.image.errors %}
+        <p class="mt-1 text-sm text-red-600">{{ form.image.errors.0 }}</p>
+        {% endif %}
+      </div>
+
+      <!-- Links Row -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Live Link -->
+        <div>
+          <label
+            for="{{ form.live_link.id_for_label }}"
+            class="block text-sm font-medium text-gray-700 mb-2"
+          >
+            Live Link
+          </label>
+          {{ form.live_link }} {% if form.live_link.errors %}
+          <p class="mt-1 text-sm text-red-600">{{ form.live_link.errors.0 }}</p>
+          {% endif %}
+        </div>
+
+        <!-- Repo Link -->
+        <div>
+          <label
+            for="{{ form.repo_link.id_for_label }}"
+            class="block text-sm font-medium text-gray-700 mb-2"
+          >
+            Repository Link
+          </label>
+          {{ form.repo_link }} {% if form.repo_link.errors %}
+          <p class="mt-1 text-sm text-red-600">{{ form.repo_link.errors.0 }}</p>
+          {% endif %}
+        </div>
+      </div>
+
+      <!-- Tech Stack -->
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-3">
+          Tech Stack <span class="text-red-500">*</span>
+        </label>
+        <div class="grid grid-cols-2 md:grid-cols-3 gap-3">
+          {% for checkbox in form.tech_stack %}
+          <label
+            class="flex items-center space-x-2 p-3 bg-gray-50 rounded-lg hover:bg-gray-100 cursor-pointer border border-gray-200"
+          >
+            {{ checkbox.tag }}
+            <span class="text-sm text-gray-700"
+              >{{ checkbox.choice_label }}</span
+            >
+          </label>
+          {% endfor %}
+        </div>
+        {% if form.tech_stack.errors %}
+        <p class="mt-2 text-sm text-red-600">{{ form.tech_stack.errors.0 }}</p>
+        {% endif %}
+      </div>
+
+      <!-- Form Actions -->
+      <div
+        class="flex items-center justify-end space-x-4 pt-6 border-t border-gray-200"
+      >
+        <a
+          href="{% url 'admin_projects' %}"
+          class="px-6 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors"
+        >
+          Cancel
+        </a>
+        <button
+          type="submit"
+          class="px-6 py-2 bg-primary text-white rounded-lg hover:bg-blue-600 transition-colors flex items-center"
+        >
+          <i class="fas fa-save mr-2"></i>
+          {{ action }} Project
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
